@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary-navy: #0a192f;
+  --solar-orange: #ff7a00;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-[#fcfcfc] text-[#0a192f] antialiased overflow-x-hidden;
+}
+
+/* Milky Glassmorphism: Less transparent, light shaded */
+.glass-card {
+  background: rgba(255, 255, 255, 0.96); 
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+.btn-premium {
+  @apply bg-[#ff7a00] hover:bg-[#e66e00] text-white font-bold py-4 px-10 rounded-2xl transition-all shadow-lg active:scale-95;
+}
+
+.nav-sticky {
+  @apply sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100;
+}

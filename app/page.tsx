@@ -116,7 +116,7 @@ export default function HomePage() {
             ))}
           </div>
         ) : (
-          <div className="collection-empty"><span>BW</span><p>Our latest edit is being put together.</p><Link href="/shop" className="text-link">EXPLORE THE SHOP <ArrowRight size={14} /></Link></div>
+          <div className="collection-empty"><span>9TH</span><p>Our latest edit is being put together.</p><Link href="/shop" className="text-link">EXPLORE THE SHOP <ArrowRight size={14} /></Link></div>
         )}
       </motion.section>
 

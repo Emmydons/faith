@@ -353,10 +353,10 @@ h2 {
  .fashion-follow { align-items:flex-start; flex-direction:column; gap:24px; padding:55px 24px; }
  .fashion-follow h2 { font-size:35px; }
  .product-orbit-section { padding:65px 16px 78px; }
- .product-orbit { height:540px; margin-top:25px; }
- .product-orbit-ring { inset:55px 30px; }
- .orbit-card { width:112px; height:142px; }
- .orbit-center-mark { width:92px; height:92px; font-size:19px; }
+ .product-orbit { height:480px; margin-top:25px; }
+ .product-orbit-ring { inset:55px 22px; }
+ .orbit-card { width:92px; height:118px; }
+ .orbit-center-mark { width:84px; height:84px; font-size:18px; }
  .fashion-footer .container { padding-left:24px; padding-right:24px; }
  .fashion-logo-wrap { width:132px; height:58px; }
  .shop-hero { padding:55px 0 60px; }

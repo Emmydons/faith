@@ -446,3 +446,4 @@ h2 {
 [class*="bg-[#ff7a00]"], [class*="bg-[#e66e00]"], [class*="bg-[#CC6600]"], [class*="bg-[#B35A00]"], [class*="bg-[#39ff14]"], [class*="bg-[#2fd600]"], [class*="bg-[#36ee10]"], [class*="bg-[#2bcc00]"], [class*="bg-[#25D366]"] { background-color:#6b4b3a!important; color:#fff!important; }
 [class*="text-green-"], [class*="text-emerald-"], [class*="text-lime-"], [class*="text-yellow-"], [class*="text-[#702538]"], [class*="text-[#ff7a00]"], [fill="#CC6600"], [fill="#702538"] { color:#6b4b3a!important; fill:#6b4b3a!important; }
 [class*="border-green-"], [class*="border-emerald-"], [class*="border-lime-"], [class*="border-[#702538]"], [class*="border-[#CC6600]"], [class*="border-[#39ff14]"] { border-color:#6b4b3a!important; }
+[class*="bg-green-"][class*="text-green-"], [class*="bg-emerald-"][class*="text-emerald-"], [class*="bg-lime-"][class*="text-lime-"], [class*="bg-yellow-"][class*="text-yellow-"] { color:#fff!important; }

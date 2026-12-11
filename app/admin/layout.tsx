@@ -84,7 +84,7 @@ export default function AdminLayout({
                 >
                   <Button
                     variant="ghost"
-                    className="w-full min-h-11 justify-start text-[#0a192f] hover:bg-[#702538]/10 hover:text-[#702538]"
+                    className="w-full min-h-11 justify-start bg-transparent text-[#0a192f] hover:bg-transparent hover:text-[#6b4b3a] focus-visible:bg-transparent"
                   >
                     <Icon className="mr-2 h-4 w-4" />
                     <span className="text-sm md:text-base">{link.label}</span>
@@ -99,7 +99,7 @@ export default function AdminLayout({
               onClick={handleLogout}
               disabled={loggingOut}
               variant="outline"
-              className="w-full justify-start text-[#0a192f] border-[#702538] hover:bg-[#702538] hover:text-white text-sm md:text-base"
+              className="w-full justify-start bg-transparent text-[#0a192f] border-[#6b4b3a] hover:bg-transparent hover:text-[#6b4b3a] text-sm md:text-base"
             >
               <LogOut className="mr-2 h-4 w-4" />
               {loggingOut ? 'Logging out…' : 'Logout'}

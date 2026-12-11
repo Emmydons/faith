@@ -35,7 +35,7 @@ export default function LoginPage() {
         .maybeSingle();
       if (profileError) throw profileError;
       if (
-        user.email?.toLowerCase() === 'admin@bellasworldcollectin.com.ng' &&
+        user.email?.toLowerCase() === 'faithokoyeonyinye@gmail.com' &&
         !profile?.is_admin
       ) {
         setError('Your admin role is not enabled yet. Run the admin promotion UPDATE in the Supabase SQL Editor, then sign in again.');

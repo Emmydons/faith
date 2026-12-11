@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Instagram, ChevronRight } from 'lucide-react';
+import { Mail, Phone, MapPin, Instagram, ChevronRight, MessageCircle } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 
@@ -106,7 +106,10 @@ export function Footer() {
               <Phone size={16} className="flex-shrink-0" /> <a href="tel:+2349064714010">09064714010</a>
             </li>
             <li className="flex items-center gap-3 hover:text-[#e5c8ce] transition-colors">
-              <Mail size={16} className="flex-shrink-0" /> <a href="https://wa.me/2349066445298">WhatsApp us</a>
+              <MessageCircle size={16} className="flex-shrink-0" /> <a href="https://wa.me/2349066445298">WhatsApp us</a>
+            </li>
+            <li className="flex items-center gap-3 hover:text-[#e5c8ce] transition-colors">
+              <Mail size={16} className="flex-shrink-0" /> <a href="mailto:faithokoyeonyinye@gmail.com">faithokoyeonyinye@gmail.com</a>
             </li>
             <li className="flex items-start gap-3 hover:text-[#e5c8ce] transition-colors">
               <MapPin size={16} className="flex-shrink-0 mt-1" /> Jos, Plateau State · Onitsha, Anambra State

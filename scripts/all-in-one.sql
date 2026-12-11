@@ -185,7 +185,7 @@ BEGIN
     NEW.id,
     NEW.email,
     NEW.raw_user_meta_data->>'full_name',
-    LOWER(NEW.email) = 'admin@bellasworldcollectin.com.ng'
+    LOWER(NEW.email) = 'faithokoyeonyinye@gmail.com'
   )
   ON CONFLICT (id) DO UPDATE SET
     email = EXCLUDED.email,
@@ -311,7 +311,7 @@ CREATE POLICY "Admins manage delivery areas" ON delivery_areas FOR ALL USING
 -- promote it to admin by running this in the Supabase SQL Editor:
 UPDATE public.users_profile
 SET is_admin = TRUE
-WHERE LOWER(email) = 'admin@bellasworldcollectin.com.ng';
+WHERE LOWER(email) = 'faithokoyeonyinye@gmail.com';
 
 
 

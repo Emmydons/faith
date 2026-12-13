@@ -4,25 +4,25 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(1 0 0);
+  --background: #f7f1e7;
   --foreground: #171412;
   --card: oklch(1 0 0);
   --card-foreground: #171412;
   --popover: oklch(1 0 0);
   --popover-foreground: #171412;
-  --primary: #702538;
+  --primary: #46532d;
   --primary-foreground: oklch(1 0 0);
   --secondary: oklch(1 0 0);
   --secondary-foreground: #171412;
   --muted: oklch(0.95 0 0);
   --muted-foreground: oklch(0.556 0 0);
-  --accent: #702538;
+  --accent: #c9774b;
   --accent-foreground: oklch(1 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
   --border: oklch(0.922 0 0);
   --input: oklch(0.95 0 0);
-  --ring: #702538;
+  --ring: #46532d;
   --chart-1: #702538;
   --chart-2: #9b6672;
   --chart-3: #50343b;
@@ -31,12 +31,12 @@
   --radius: 0.625rem;
   --sidebar: oklch(1 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: #702538;
+  --sidebar-primary: #46532d;
   --sidebar-primary-foreground: oklch(0.145 0 0);
-  --sidebar-accent: #702538;
+  --sidebar-accent: #c9774b;
   --sidebar-accent-foreground: oklch(0.145 0 0);
   --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: #702538;
+  --sidebar-ring: #46532d;
 }
 
 .dark {
@@ -408,6 +408,10 @@ h2 {
 .fashion-hero .hero-orbit-section { width:100%; padding-top:34px; padding-bottom:34px; background:transparent; }
 .fashion-hero .hero-orbit-section .product-orbit { margin-top:18px; }
 .fashion-hero-image-lower { margin:44px auto 80px; }
+.fashion-home, .fashion-home .fashion-hero, .fashion-home .fashion-intro, .fashion-home .fashion-featured, .fashion-home .fashion-follow { background:#f7f1e7!important; }
+.fashion-home .fashion-button-outline { border-color:#c9774b; color:#c9774b; }
+.fashion-home .fashion-button-outline:hover { background:#c9774b; border-color:#c9774b; color:#fff; }
+.fashion-home .hero-image-caption, .fashion-home .hero-image-index { color:#c9774b; }
 .fashion-footer { background:#171412; }
 [class*="bg-[#702538]"], [class*="bg-[#541b2a]"], [class*="bg-[#ff7a00]"], [class*="bg-[#e66e00]"] { background-color:#46532d!important; }
 [class*="text-[#702538]"], [class*="text-[#ff7a00]"] { color:#46532d!important; }

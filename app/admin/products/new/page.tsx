@@ -10,7 +10,6 @@ import { ChevronLeft } from 'lucide-react'
 import { ProductStockVariantEditor } from '@/components/admin/product-stock-variant-editor'
 import type { EditableProductStockVariant } from '@/lib/product-variants'
 
-const PRODUCT_IMAGE_BUCKET = 'prime-nex'
 const MAX_PRODUCT_IMAGE_BYTES = 5 * 1024 * 1024
 const SUPPORTED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp'])
 
@@ -212,22 +211,9 @@ export default function NewProductPage() {
 
       setProgressStep('Preparing product images...')
       const preparedImages = await Promise.all(imageFiles.map(prepareProductImage))
-      const imageUrls: string[] = []
-
-      for (const [index, file] of preparedImages.entries()) {
-        setProgressStep(`Uploading image ${index + 1} of ${preparedImages.length}...`)
-        const extension = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg'
-        const filePath = `products/${Date.now()}-${index}-${Math.random().toString(36).slice(2, 10)}.${extension}`
-        const { error: uploadError } = await supabase.storage
-          .from(PRODUCT_IMAGE_BUCKET)
-          .upload(filePath, file, { contentType: file.type, cacheControl: '3600', upsert: false })
-
-        if (uploadError) throw new Error(`Image upload failed: ${uploadError.message}`)
-        imageUrls.push(supabase.storage.from(PRODUCT_IMAGE_BUCKET).getPublicUrl(filePath).data.publicUrl)
-      }
-
-      setProgressStep('Saving product details...')
-      const { error: productError } = await supabase.from('products').insert({
+      const uploadData = new FormData()
+      preparedImages.forEach((file) => uploadData.append('files', file, file.name))
+      uploadData.append('productData', JSON.stringify({
         name: formData.name,
         slug: formData.slug,
         description: formData.description,
@@ -236,16 +222,20 @@ export default function NewProductPage() {
         sale_price: formData.sale_price ? Number(formData.sale_price) : null,
         stock: cleanedStockVariants.length ? cleanedStockVariants.reduce((sum, variant) => sum + variant.quantity, 0) : Number.parseInt(formData.stock, 10) || 0,
         category_id: formData.category_id,
-        image_url: imageUrls[0],
-        gallery_urls: imageUrls,
         specifications: cleanedStockVariants.length ? { stockVariants: cleanedStockVariants } : null,
         sku: formData.sku || null,
         is_featured: formData.is_featured,
         is_active: formData.is_active,
-        display_order: 0,
-      })
+      }))
 
-      if (productError) throw new Error(`Failed to save product: ${productError.message}`)
+      setProgressStep('Uploading product images...')
+      const response = await fetch('/api/admin/products/upload', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${session.access_token}` },
+        body: uploadData,
+      })
+      const result = await response.json().catch(() => ({}))
+      if (!response.ok || !result.success) throw new Error(result.message || `Upload failed (${response.status})`)
 
       console.log('✅ Product created successfully!')
       setProgressStep('')

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 
 const BUCKET = 'prime-nex';
@@ -7,9 +8,12 @@ const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
 export async function POST(request: NextRequest) {
   try {
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+      ?.replace(/\/(rest\/v1|auth\/v1)\/?$/, '')
+      .replace(/\/$/, '');
     const publicKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-    if (!supabaseUrl || !publicKey) {
+    const secretKey = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (!supabaseUrl || !publicKey || !secretKey) {
       return NextResponse.json({ success: false, message: 'Product image storage is not configured on the server' }, { status: 503 });
     }
 
@@ -26,6 +30,9 @@ export async function POST(request: NextRequest) {
     });
     const { data: profile, error: profileError } = await userClient.from('users_profile').select('is_admin').eq('id', user.id).maybeSingle();
     if (profileError || !profile?.is_admin) return NextResponse.json({ success: false, message: 'Admin access is required' }, { status: 403 });
+
+    // Privileged storage and database writes stay on the server.
+    const adminClient = createClient(supabaseUrl, secretKey, { auth: { persistSession: false, autoRefreshToken: false } });
 
     const formData = await request.formData();
     const files = [...formData.getAll('files'), ...formData.getAll('file')].filter((entry): entry is File => entry instanceof File && entry.size > 0);
@@ -45,19 +52,19 @@ export async function POST(request: NextRequest) {
     for (const [index, file] of files.entries()) {
       const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '') || `product-image-${index + 1}`;
       const fileName = `${Date.now()}-${index}-${safeName}`;
-      const { error: uploadError } = await userClient.storage.from(BUCKET).upload(fileName, await file.arrayBuffer(), {
+      const { error: uploadError } = await adminClient.storage.from(BUCKET).upload(fileName, await file.arrayBuffer(), {
         contentType: file.type,
         cacheControl: '3600',
         upsert: false,
       });
       if (uploadError) return NextResponse.json({ success: false, message: `Image upload failed: ${uploadError.message}` }, { status: 500 });
-      imageUrls.push(userClient.storage.from(BUCKET).getPublicUrl(fileName).data.publicUrl);
+      imageUrls.push(adminClient.storage.from(BUCKET).getPublicUrl(fileName).data.publicUrl);
     }
 
     const variants = Array.isArray(productData.variants)
       ? productData.variants.filter((variant: any) => typeof variant?.name === 'string' && Array.isArray(variant.options) && variant.options.length)
       : [];
-    const { data: product, error: insertError } = await userClient.from('products').insert({
+    const { data: product, error: insertError } = await adminClient.from('products').insert({
       name: productData.name,
       slug: productData.slug,
       description: productData.description || '',
@@ -68,7 +75,7 @@ export async function POST(request: NextRequest) {
       category_id: productData.category_id,
       image_url: imageUrls[0],
       gallery_urls: imageUrls,
-      specifications: variants.length ? { variants } : null,
+      specifications: productData.specifications || (variants.length ? { variants } : null),
       sku: productData.sku || null,
       is_featured: Boolean(productData.is_featured),
       is_active: productData.is_active !== false,

@@ -1,7 +1,7 @@
 {
-  "name": "Prime Nex - Solar & Renewable Energy Solutions",
-  "short_name": "Prime Nex",
-  "description": "Premium solar panels and renewable energy systems",
+  "name": "9th Collective - Plain Tees in Nigeria",
+  "short_name": "9th Collective",
+  "description": "Plain t-shirts and everyday wardrobe essentials from 9th Collective.",
   "icons": [
     {
       "src": "icons/icon-48x48.png",
@@ -80,6 +80,6 @@
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#ffffff",
-  "theme_color": "#CC6600",
+  "theme_color": "#8b5e3c",
   "categories": ["shopping", "business"]
 }

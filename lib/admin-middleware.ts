@@ -4,9 +4,12 @@ import { redirect } from 'next/navigation'
 
 export async function requireAdmin() {
   const cookieStore = await cookies()
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+    ?.replace(/\/(rest\/v1|auth\/v1)\/?$/, '')
+    .replace(/\/$/, '')
 
   const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    supabaseUrl!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
       cookies: {

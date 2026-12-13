@@ -23,7 +23,7 @@ const productShowcase = [
 function WhatsAppIcon() {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="WhatsApp icon">
-      <circle cx="24" cy="24" r="22" fill="#6b4b3a" />
+      <circle cx="24" cy="24" r="22" fill="#46532d" />
       <path fill="#FFFFFF" d="M34.6 13.4A14.9 14.9 0 0 0 11.4 31.3L9.5 38.5l7.4-1.9a14.9 14.9 0 0 0 7.1 1.8h.01a14.9 14.9 0 0 0 10.6-25ZM24 35.9a12.3 12.3 0 0 1-6.3-1.7l-.45-.27-4.4 1.15 1.17-4.28-.29-.46a12.3 12.3 0 1 1 10.27 5.72Zm6.75-9.22c-.37-.18-2.19-1.08-2.53-1.2-.34-.13-.59-.18-.84.18-.25.37-.96 1.2-1.18 1.45-.22.25-.44.28-.81.09-.37-.18-1.56-.57-2.97-1.83-1.1-.98-1.84-2.19-2.05-2.56-.21-.37-.02-.57.16-.75.17-.17.37-.44.55-.65.18-.22.25-.37.37-.62.12-.25.06-.46-.03-.65-.09-.18-.84-2.02-1.15-2.76-.3-.72-.61-.62-.84-.63h-.72c-.25 0-.65.09-.99.46-.34.37-1.3 1.27-1.3 3.1 0 1.83 1.33 3.6 1.52 3.85.18.25 2.62 4 6.35 5.61.89.38 1.58.61 2.12.78.89.28 1.7.24 2.34.15.71-.11 2.19-.89 2.5-1.76.31-.86.31-1.6.22-1.76-.09-.15-.34-.25-.71-.43Z" />
     </svg>
   );
@@ -52,16 +52,28 @@ export default function HomePage() {
       <motion.section className="fashion-hero">
         <motion.div className="fashion-hero-copy" initial={{ opacity: 0, x: -28 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .75, ease: 'easeOut' }}>
           <p className="eyebrow"><span /> 9TH COLLECTIVE · PLAIN TEES</p>
-          <h1>9TH —<br /><em>Everyday, elevated.</em></h1>
+          <h1>9TH —<br /><em>Effortless style everyday.</em></h1>
           <p className="fashion-hero-description">Clean, comfortable plain tees for every version of you. Simple essentials, thoughtfully made for everyday wear.</p>
           <Link href="/shop" className="fashion-button">SHOP THE TEES <ArrowRight size={16} /></Link>
           <div className="hero-note"><span>01 — 04</span><span>NEW SEASON · NEW PERSPECTIVE</span></div>
         </motion.div>
-        <motion.div className="fashion-hero-image" role="img" aria-label="9th Collective plain tee collection" initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, ease: 'easeOut' }}>
-          <div className="hero-image-wash" />
-          <span className="hero-image-caption">A STUDY IN SIMPLICITY<br />9TH COLLECTIVE, EST. 2026</span>
-          <span className="hero-image-index">9C / 001</span>
-        </motion.div>
+        <section className="product-orbit-section hero-orbit-section" aria-labelledby="product-orbit-heading">
+          <div className="product-orbit-heading">
+            <p className="eyebrow">THE 9TH EDIT</p>
+            <h2 id="product-orbit-heading">Everyday, in rotation.</h2>
+            <p>Four easy pieces. One effortless uniform.</p>
+          </div>
+          <div className="product-orbit" aria-label="Rotating selection of 9th Collective plain tees">
+            <div className="product-orbit-ring">
+              {productShowcase.map((product, index) => (
+                <div className={`orbit-card orbit-card-${index + 1}`} key={product.src}>
+                  <div className="orbit-card-face"><Image src={product.src} alt={product.alt} fill sizes="(max-width: 640px) 34vw, 190px" /></div>
+                </div>
+              ))}
+            </div>
+            <div className="orbit-center-mark">9TH<span>COLLECTIVE</span></div>
+          </div>
+        </section>
         <div className="hero-vertical">9TH COLLECTIVE — NIGERIA</div>
       </motion.section>
 
@@ -131,25 +143,11 @@ export default function HomePage() {
         <Link href="https://www.instagram.com/p/DV05r3XjFGi/?img_index=5&knvt=MTY3cnp4dXh6aG5qag==" target="_blank" rel="noreferrer" className="fashion-button fashion-button-outline"><Instagram size={16} /> FOLLOW ALONG <ArrowRight size={14} /></Link>
       </motion.section>
 
-      <section className="product-orbit-section" aria-labelledby="product-orbit-heading">
-        <div className="product-orbit-heading">
-          <p className="eyebrow">THE 9TH EDIT</p>
-          <h2 id="product-orbit-heading">Everyday, in rotation.</h2>
-          <p>Four easy pieces. One effortless uniform.</p>
-        </div>
-        <div className="product-orbit" aria-label="Rotating selection of 9th Collective plain tees">
-          <div className="product-orbit-ring">
-            {productShowcase.map((product, index) => (
-              <div className={`orbit-card orbit-card-${index + 1}`} key={product.src}>
-                <div className="orbit-card-face">
-                  <Image src={product.src} alt={product.alt} fill sizes="(max-width: 640px) 34vw, 190px" />
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="orbit-center-mark">9TH<span>COLLECTIVE</span></div>
-        </div>
-      </section>
+      <motion.div className="fashion-hero-image fashion-hero-image-lower" role="img" aria-label="9th Collective plain tee collection" initial={{ opacity: 0, scale: 1.04 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, amount: .25 }} transition={{ duration: 1.1, ease: 'easeOut' }}>
+        <div className="hero-image-wash" />
+        <span className="hero-image-caption">A STUDY IN SIMPLICITY<br />9TH COLLECTIVE, EST. 2026</span>
+        <span className="hero-image-index">9C / 001</span>
+      </motion.div>
 
       <motion.a
         href="https://wa.me/2349066445298"

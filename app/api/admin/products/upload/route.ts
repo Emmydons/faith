@@ -63,9 +63,13 @@ export async function POST(request: NextRequest) {
     const variants = Array.isArray(productData.variants)
       ? productData.variants.filter((variant: any) => typeof variant?.name === 'string' && Array.isArray(variant.options) && variant.options.length)
       : [];
+    const baseSlug = String(productData.slug || productData.name || 'product').trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '') || 'product';
+    const { data: matchingSlugs } = await adminClient.from('products').select('slug').like('slug', `${baseSlug}%`);
+    const slugExists = matchingSlugs?.some((item) => item.slug === baseSlug);
+    const productSlug = slugExists ? `${baseSlug}-${Date.now().toString(36)}` : baseSlug;
     const { data: product, error: insertError } = await adminClient.from('products').insert({
       name: productData.name,
-      slug: productData.slug,
+      slug: productSlug,
       description: productData.description || '',
       long_description: productData.long_description || null,
       price: Number(productData.price),

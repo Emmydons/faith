@@ -454,3 +454,136 @@ h2 {
 [class*="text-green-"], [class*="text-emerald-"], [class*="text-lime-"], [class*="text-yellow-"], [class*="text-[#702538]"], [class*="text-[#ff7a00]"], [fill="#CC6600"], [fill="#702538"] { color:#46532d!important; fill:#46532d!important; }
 [class*="border-green-"], [class*="border-emerald-"], [class*="border-lime-"], [class*="border-[#702538]"], [class*="border-[#CC6600]"], [class*="border-[#39ff14]"] { border-color:#46532d!important; }
 [class*="bg-green-"][class*="text-green-"], [class*="bg-emerald-"][class*="text-emerald-"], [class*="bg-lime-"][class*="text-lime-"], [class*="bg-yellow-"][class*="text-yellow-"] { color:#fff!important; }
+
+/* Restored brand palette: brown, warm cream and charcoal black. */
+:root { --background:#f7f1e7; --primary:#6b4b3a; --accent:#24211e; --ring:#6b4b3a; }
+body { background:#f7f1e7; color:#24211e; }
+.fashion-home, .fashion-contact, .fashion-about, .fashion-shop { --burgundy:#6b4b3a; }
+.announcement-bar, .fashion-button, .fashion-quote, .about-cta, .fashion-footer button, .home-whatsapp,
+.fashion-auth-submit, .account-primary { background:#6b4b3a!important; }
+.fashion-button:hover, .home-whatsapp:hover, .fashion-auth-submit:hover, .account-primary:hover { background:#4d3528!important; }
+.eyebrow, .shop-eyebrow, .fashion-hero h1 em, .fashion-intro h2 em, .fashion-follow h2 em,
+.shop-hero h1 em, .about-hero-copy h1 em, .about-story h2 em, .about-section-heading h2 em,
+.contact-hero h1 em, .contact-icon, .contact-note-clock, .contact-socials a, .text-link,
+.fashion-nav-link:hover, .product-open, .fashion-auth-icon, .auth-eyebrow { color:#6b4b3a!important; }
+.eyebrow span, .fashion-monogram { background:#6b4b3a!important; border-color:#6b4b3a!important; }
+.fashion-button-outline { background:transparent!important; border-color:#6b4b3a!important; color:#6b4b3a!important; }
+.fashion-button-outline:hover { background:#6b4b3a!important; color:#fff!important; }
+.fashion-home, .fashion-home .fashion-hero, .fashion-home .fashion-intro, .fashion-home .fashion-featured,
+.fashion-home .fashion-follow, .fashion-home .product-orbit-section { background:#f7f1e7!important; }
+.orbit-center-mark { border-color:#6b4b3a; color:#6b4b3a; }
+[class*="bg-green-"], [class*="bg-emerald-"], [class*="bg-lime-"], [class*="bg-yellow-600"], [class*="bg-yellow-700"],
+[class*="bg-[#ff7a00]"], [class*="bg-[#e66e00]"], [class*="bg-[#CC6600]"], [class*="bg-[#B35A00]"], [class*="bg-[#25D366]"] { background-color:#6b4b3a!important; color:#fff!important; }
+[class*="text-green-"], [class*="text-emerald-"], [class*="text-lime-"], [class*="text-yellow-"], [class*="text-[#702538]"], [class*="text-[#ff7a00]"] { color:#6b4b3a!important; }
+[class*="border-green-"], [class*="border-emerald-"], [class*="border-lime-"], [class*="border-[#702538]"], [class*="border-[#CC6600]"] { border-color:#6b4b3a!important; }
+
+/* Visible metallic-gold accent over the brown and cream base. */
+:root { --accent:#b8892f; }
+.eyebrow, .shop-eyebrow, .fashion-hero h1 em, .fashion-intro h2 em, .fashion-follow h2 em,
+.shop-hero h1 em, .about-hero-copy h1 em, .about-story h2 em, .about-section-heading h2 em,
+.contact-hero h1 em, .contact-icon, .contact-note-clock, .contact-socials a, .text-link,
+.fashion-nav-link:hover, .product-open, .fashion-auth-icon, .auth-eyebrow,
+.hero-image-caption, .hero-image-index { color:#b8892f!important; }
+.eyebrow span, .fashion-monogram { background:#b8892f!important; border-color:#b8892f!important; }
+.fashion-button-outline { border-color:#b8892f!important; color:#b8892f!important; }
+.fashion-button-outline:hover { background:#b8892f!important; border-color:#b8892f!important; color:#fff!important; }
+.orbit-center-mark { border-color:#b8892f; color:#b8892f; }
+.fashion-home .fashion-hero h1 em, .fashion-home .fashion-intro h2 em, .fashion-home .fashion-follow h2 em {
+  background:linear-gradient(110deg,#8f651d 0%,#d8b45a 45%,#a9781e 72%,#e3c875 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent!important;
+  text-shadow:0 1px 10px rgba(184,137,47,.16);
+}
+
+/* Final requested color swap: former brown becomes gold; former gold becomes brown. */
+:root { --primary:#b8892f; --accent:#6b4b3a; --ring:#b8892f; }
+.announcement-bar, .fashion-button, .fashion-quote, .about-cta, .fashion-footer button,
+.home-whatsapp, .fashion-auth-submit, .account-primary { background:#143a5a!important; }
+.fashion-button:hover, .home-whatsapp:hover, .fashion-auth-submit:hover, .account-primary:hover { background:#0b2740!important; }
+.fashion-button:hover, .home-whatsapp:hover, .fashion-auth-submit:hover, .account-primary:hover { background:#8f651d!important; }
+.eyebrow, .shop-eyebrow, .fashion-hero h1 em, .fashion-intro h2 em, .fashion-follow h2 em,
+.shop-hero h1 em, .about-hero-copy h1 em, .about-story h2 em, .about-section-heading h2 em,
+.contact-hero h1 em, .contact-icon, .contact-note-clock, .contact-socials a, .text-link,
+.fashion-nav-link:hover, .product-open, .fashion-auth-icon, .auth-eyebrow,
+.hero-image-caption, .hero-image-index { color:#6b4b3a!important; }
+.eyebrow span, .fashion-monogram { background:#6b4b3a!important; border-color:#6b4b3a!important; }
+.fashion-button-outline { border-color:#6b4b3a!important; color:#6b4b3a!important; }
+.fashion-button-outline:hover { background:#6b4b3a!important; border-color:#6b4b3a!important; color:#fff!important; }
+.orbit-center-mark { border-color:#6b4b3a; color:#6b4b3a; }
+.fashion-footer { background:#24211e!important; }
+.fashion-footer a:hover, .fashion-footer li:hover { color:#b8892f!important; }
+[class*="bg-green-"], [class*="bg-emerald-"], [class*="bg-lime-"], [class*="bg-yellow-600"], [class*="bg-yellow-700"],
+[class*="bg-[#25D366]"], [class*="bg-[#39ff14]"], [class*="bg-[#2fd600]"], [class*="bg-[#36ee10]"], [class*="bg-[#2bcc00]"] { background-color:#b8892f!important; color:#fff!important; }
+[class*="text-green-"], [class*="text-emerald-"], [class*="text-lime-"], [class*="text-yellow-"] { color:#6b4b3a!important; }
+
+/* Final blue-only accent override: remove the previous gold/navy accents. */
+:root { --accent:#2563eb; --primary:#2563eb; --ring:#2563eb; }
+.announcement-bar, .fashion-button, .fashion-quote, .about-cta, .fashion-footer button,
+.home-whatsapp, .fashion-auth-submit, .account-primary { background:#2563eb!important; }
+.fashion-button:hover, .home-whatsapp:hover, .fashion-auth-submit:hover, .account-primary:hover { background:#1d4ed8!important; }
+.eyebrow, .shop-eyebrow, .fashion-hero h1 em, .fashion-intro h2 em, .fashion-follow h2 em,
+.shop-hero h1 em, .about-hero-copy h1 em, .about-story h2 em, .about-section-heading h2 em,
+.contact-hero h1 em, .contact-icon, .contact-note-clock, .contact-socials a, .text-link,
+.fashion-nav-link:hover, .product-open, .fashion-auth-icon, .auth-eyebrow,
+.hero-image-caption, .hero-image-index { color:#2563eb!important; }
+.fashion-home .fashion-hero h1 em, .fashion-home .fashion-intro h2 em, .fashion-home .fashion-follow h2 em {
+  background:none!important;
+  -webkit-text-fill-color:#2563eb!important;
+  color:#2563eb!important;
+  text-shadow:none;
+}
+.eyebrow span, .fashion-monogram { background:#2563eb!important; border-color:#2563eb!important; }
+.fashion-button-outline { border-color:#2563eb!important; color:#2563eb!important; }
+.fashion-button-outline:hover { background:#2563eb!important; border-color:#2563eb!important; color:#fff!important; }
+.orbit-center-mark { border-color:#2563eb!important; color:#2563eb!important; }
+.fashion-footer a:hover, .fashion-footer li:hover { color:#2563eb!important; }
+[class*="bg-green-"], [class*="bg-emerald-"], [class*="bg-lime-"], [class*="bg-yellow-600"], [class*="bg-yellow-700"],
+[class*="bg-[#25D366]"], [class*="bg-[#39ff14]"], [class*="bg-[#2fd600]"], [class*="bg-[#36ee10]"], [class*="bg-[#2bcc00]"] { background-color:#2563eb!important; color:#fff!important; }
+[class*="text-green-"], [class*="text-emerald-"], [class*="text-lime-"], [class*="text-yellow-"] { color:#2563eb!important; }
+
+/* Hero orbit placement: right column on desktop, above the copy on mobile. */
+@media (min-width: 769px) {
+  .fashion-hero { grid-template-columns:minmax(0, 1fr) minmax(430px, .9fr); align-items:center; }
+  .fashion-hero-copy { grid-column:1; grid-row:1; }
+  .fashion-hero .hero-orbit-section { grid-column:2; grid-row:1; padding:20px 10px; }
+  .fashion-hero .hero-orbit-section .product-orbit { width:100%; height:600px; margin-top:12px; }
+  .fashion-hero .hero-orbit-section .product-orbit-ring { inset:48px 30px; }
+}
+
+@media (max-width: 768px) {
+  .fashion-hero .hero-orbit-section { order:-1; }
+  .fashion-hero-copy { order:0; }
+}
+
+/* Compact orbit sizing and shiny navy accent. */
+:root { --accent:#143a5a; }
+.announcement-bar, .fashion-button, .fashion-quote, .about-cta, .fashion-footer button,
+.home-whatsapp, .fashion-auth-submit, .account-primary { background:#b8892f!important; }
+.eyebrow, .shop-eyebrow, .fashion-hero h1 em, .fashion-intro h2 em, .fashion-follow h2 em,
+.shop-hero h1 em, .about-hero-copy h1 em, .about-story h2 em, .about-section-heading h2 em,
+.contact-hero h1 em, .contact-icon, .contact-note-clock, .contact-socials a, .text-link,
+.fashion-nav-link:hover, .product-open, .fashion-auth-icon, .auth-eyebrow,
+.hero-image-caption, .hero-image-index { color:#143a5a!important; }
+.eyebrow span, .fashion-monogram { background:#143a5a!important; border-color:#143a5a!important; }
+.fashion-button-outline { border-color:#143a5a!important; color:#143a5a!important; }
+.fashion-button-outline:hover { background:#143a5a!important; border-color:#143a5a!important; color:#fff!important; }
+.orbit-center-mark { border-color:#143a5a; color:#143a5a; }
+.fashion-home .fashion-hero h1 em, .fashion-home .fashion-intro h2 em, .fashion-home .fashion-follow h2 em {
+  background:linear-gradient(110deg,#0b2740 0%,#4f89b2 45%,#143a5a 72%,#9bc8e2 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent!important;
+  text-shadow:0 1px 10px rgba(20,58,90,.2);
+}
+@media (min-width: 769px) {
+  .fashion-hero .hero-orbit-section .product-orbit { height:470px; }
+  .fashion-hero .hero-orbit-section .product-orbit-ring { inset:34px 18px; }
+  .fashion-hero .hero-orbit-section .orbit-card { width:132px; height:164px; }
+}
+@media (max-width: 768px) {
+  .fashion-hero .hero-orbit-section .product-orbit { height:350px; margin-top:12px; }
+  .fashion-hero .hero-orbit-section .product-orbit-ring { inset:38px 18px; }
+  .fashion-hero .hero-orbit-section .orbit-card { width:72px; height:94px; }
+  .fashion-hero .hero-orbit-section .orbit-center-mark { width:78px; height:78px; font-size:16px; }
+}

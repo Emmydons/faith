@@ -172,6 +172,64 @@ CREATE INDEX IF NOT EXISTS idx_reviews_order_id ON reviews(order_id);
 CREATE INDEX IF NOT EXISTS idx_delivery_locations_active ON delivery_locations(is_active);
 CREATE INDEX IF NOT EXISTS idx_delivery_areas_location_active ON delivery_areas(delivery_location_id, is_active);
 
+-- Complete an order and reduce stock exactly once.
+-- The row lock and completed-status check make repeated admin clicks safe.
+CREATE OR REPLACE FUNCTION public.complete_order_and_decrement_stock(p_order_id UUID)
+RETURNS VOID
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+  order_status TEXT;
+  item RECORD;
+BEGIN
+  IF NOT public.current_user_is_admin() THEN
+    RAISE EXCEPTION 'Admin access is required';
+  END IF;
+
+  SELECT status INTO order_status
+  FROM public.orders
+  WHERE id = p_order_id
+  FOR UPDATE;
+
+  IF order_status IS NULL THEN
+    RAISE EXCEPTION 'Order not found';
+  END IF;
+
+  IF order_status = 'completed' THEN
+    RETURN;
+  END IF;
+
+  IF order_status = 'cancelled' THEN
+    RAISE EXCEPTION 'Cancelled orders cannot be completed';
+  END IF;
+
+  FOR item IN
+    SELECT product_id, quantity
+    FROM public.order_items
+    WHERE order_id = p_order_id AND product_id IS NOT NULL
+  LOOP
+    UPDATE public.products
+    SET stock = stock - item.quantity,
+        updated_at = CURRENT_TIMESTAMP
+    WHERE id = item.product_id
+      AND stock >= item.quantity;
+
+    IF NOT FOUND THEN
+      RAISE EXCEPTION 'Insufficient stock for product %', item.product_id;
+    END IF;
+  END LOOP;
+
+  UPDATE public.orders
+  SET status = 'completed', updated_at = CURRENT_TIMESTAMP
+  WHERE id = p_order_id;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.complete_order_and_decrement_stock(UUID) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.complete_order_and_decrement_stock(UUID) TO authenticated;
+
 -- Keep customer profiles in sync with Supabase Auth signups.
 CREATE OR REPLACE FUNCTION public.handle_new_user_profile()
 RETURNS TRIGGER

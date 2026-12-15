@@ -17,16 +17,15 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Update order status to completed
-    const { error } = await supabase
-      .from('orders')
-      .update({ status: 'completed' })
-      .eq('id', orderId);
+    // Complete the order and decrement stock atomically in Supabase.
+    const { error } = await supabase.rpc('complete_order_and_decrement_stock', {
+      p_order_id: orderId,
+    });
 
     if (error) {
       console.error('Supabase error:', error);
       return NextResponse.json(
-        { success: false, message: 'Failed to complete order: ' + error.message },
+        { success: false, message: 'Failed to complete order and update stock: ' + error.message },
         { status: 500 }
       );
     }

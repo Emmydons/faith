@@ -666,6 +666,17 @@ body { background:#f7f1e7; color:#24211e; }
 .fashion-home .fashion-quote,
 .fashion-home .home-whatsapp { background:#d4af37!important; }
 
+/* Absolute final site-wide gold override, including authentication pages. */
+.fashion-auth-submit, .account-primary, .home-whatsapp, .fashion-footer button,
+.fashion-button, .about-cta, .fashion-quote { background:#d4af37!important; color:#fff!important; }
+.fashion-auth-submit:hover, .account-primary:hover, .home-whatsapp:hover,
+.fashion-footer button:hover, .fashion-button:hover { background:#b8941f!important; }
+.fashion-auth-icon, .auth-eyebrow, .fashion-auth-card a, .fashion-auth-card button:hover,
+.fashion-auth-input:focus { color:#d4af37!important; border-color:#d4af37!important; --tw-ring-color:#d4af37!important; }
+[class*="bg-blue-"], [class*="bg-sky-"], [class*="bg-cyan-"], [class*="bg-indigo-"] { background-color:#d4af37!important; color:#fff!important; }
+[class*="text-blue-"], [class*="text-sky-"], [class*="text-cyan-"], [class*="text-indigo-"] { color:#d4af37!important; }
+[class*="border-blue-"], [class*="border-sky-"], [class*="border-cyan-"], [class*="border-indigo-"] { border-color:#d4af37!important; }
+
 /* Final home-page background request. */
 body, .fashion-home, .fashion-home .fashion-hero, .fashion-home .fashion-intro,
 .fashion-home .fashion-featured, .fashion-home .fashion-follow, .fashion-home .product-orbit-section { background:#fff!important; }

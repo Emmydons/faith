@@ -210,31 +210,31 @@ export default function DeliveryLocationsPage() {
           ) : (
             <div className="bg-white rounded-lg shadow">
               {/* Mobile hint */}
-              <div className="md:hidden px-4 py-2 bg-blue-50 border-b border-blue-200 text-sm text-blue-700">
+              <div className="delivery-mobile-hint md:hidden px-4 py-2 bg-blue-50 border-b border-blue-200 text-sm text-blue-700">
                 💡 Slide left/right to see all options
               </div>
               
               {/* Horizontally scrollable container on mobile */}
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-max">
+              <div className="overflow-hidden">
+                <table className="w-full table-fixed">
                   <thead className="bg-muted">
                     <tr>
-                      <th className="px-6 py-3 text-left text-sm font-semibold whitespace-nowrap">State</th>
-                      <th className="px-6 py-3 text-left text-sm font-semibold whitespace-nowrap">Delivery Price</th>
-                      <th className="px-6 py-3 text-left text-sm font-semibold whitespace-nowrap">Status</th>
-                      <th className="px-6 py-3 text-right text-sm font-semibold whitespace-nowrap">Actions</th>
+                      <th className="w-[28%] px-2 py-3 text-left text-xs font-semibold break-words sm:px-6 sm:text-sm">State</th>
+                      <th className="w-[25%] px-2 py-3 text-left text-xs font-semibold break-words sm:px-6 sm:text-sm">Delivery Price</th>
+                      <th className="w-[20%] px-2 py-3 text-left text-xs font-semibold break-words sm:px-6 sm:text-sm">Status</th>
+                      <th className="w-[27%] px-2 py-3 text-right text-xs font-semibold break-words sm:px-6 sm:text-sm">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y">
                     {locations.map((location) => (<Fragment key={location.id}>
                       <tr key={location.id} className="hover:bg-muted/50">
-                        <td className="px-6 py-4">
+                        <td className="px-2 py-4 text-sm break-words sm:px-6">
                           <span className="font-medium">{location.state_name}</span>
                         </td>
-                        <td className="px-6 py-4">
+                        <td className="px-2 py-4 sm:px-6">
                           <span className="text-lg font-semibold text-primary">₦{location.delivery_price.toFixed(2)}</span>
                         </td>
-                        <td className="px-6 py-4">
+                        <td className="px-2 py-4 sm:px-6">
                           <button
                             onClick={() => handleToggle(location.id, location.is_active)}
                             className={`px-3 py-1 rounded text-xs font-semibold whitespace-nowrap ${
@@ -246,8 +246,8 @@ export default function DeliveryLocationsPage() {
                             {location.is_active ? 'Active' : 'Inactive'}
                           </button>
                         </td>
-                        <td className="px-6 py-4 text-right">
-                          <div className="flex gap-2 justify-end whitespace-nowrap">
+                        <td className="px-2 py-4 text-right sm:px-6">
+                          <div className="flex flex-wrap gap-1 justify-end">
                             <Link href={`/admin/delivery/${location.id}`}>
                               <Button variant="outline" size="sm">
                                 <Edit className="w-4 h-4" />
@@ -264,7 +264,7 @@ export default function DeliveryLocationsPage() {
                         </td>
                       </tr>
                       <tr key={`${location.id}-areas`} className="bg-slate-50">
-                        <td colSpan={4} className="px-6 py-4">
+                        <td colSpan={4} className="px-2 py-4 sm:px-6">
                           <div className="space-y-3">
                             <p className="text-sm font-semibold">Sublocations in {location.state_name}</p>
                             <div className="flex flex-wrap gap-2">
@@ -280,8 +280,8 @@ export default function DeliveryLocationsPage() {
                             <div className="space-y-2">
                               {(areaDrafts[location.id] || [{ name: '', price: '' }]).map((draft, index) => (
                                 <div key={index} className="flex flex-wrap gap-2">
-                                  <input aria-label={`Sublocation ${index + 1} name for ${location.state_name}`} value={draft.name} onChange={(event) => updateAreaDraft(location.id, index, 'name', event.target.value)} placeholder="e.g. Lekki" className="rounded-md border px-3 py-2 text-sm" />
-                                  <input aria-label={`Delivery price for ${location.state_name} sublocation ${index + 1}`} type="number" min="1" value={draft.price} onChange={(event) => updateAreaDraft(location.id, index, 'price', event.target.value)} placeholder="Price (₦)" className="w-36 rounded-md border px-3 py-2 text-sm" />
+                                  <input aria-label={`Sublocation ${index + 1} name for ${location.state_name}`} value={draft.name} onChange={(event) => updateAreaDraft(location.id, index, 'name', event.target.value)} placeholder="e.g. Lekki" className="min-w-0 flex-1 rounded-md border px-3 py-2 text-sm" />
+                                  <input aria-label={`Delivery price for ${location.state_name} sublocation ${index + 1}`} type="number" min="1" value={draft.price} onChange={(event) => updateAreaDraft(location.id, index, 'price', event.target.value)} placeholder="Price (₦)" className="w-full rounded-md border px-3 py-2 text-sm sm:w-36" />
                                 </div>
                               ))}
                               <div className="flex flex-wrap gap-2">

@@ -538,6 +538,7 @@ body { background:#f7f1e7; color:#24211e; }
 .fashion-button-outline:hover { background:#2563eb!important; border-color:#2563eb!important; color:#fff!important; }
 .orbit-center-mark { border-color:#2563eb!important; color:#2563eb!important; }
 .fashion-footer a:hover, .fashion-footer li:hover { color:#2563eb!important; }
+.delivery-mobile-hint { display:none!important; }
 [class*="bg-green-"], [class*="bg-emerald-"], [class*="bg-lime-"], [class*="bg-yellow-600"], [class*="bg-yellow-700"],
 [class*="bg-[#25D366]"], [class*="bg-[#39ff14]"], [class*="bg-[#2fd600]"], [class*="bg-[#36ee10]"], [class*="bg-[#2bcc00]"] { background-color:#2563eb!important; color:#fff!important; }
 [class*="text-green-"], [class*="text-emerald-"], [class*="text-lime-"], [class*="text-yellow-"] { color:#2563eb!important; }

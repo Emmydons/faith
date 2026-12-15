@@ -11,7 +11,7 @@ import { useAuth } from '@/lib/auth-context';
 import { useCartStore } from '@/lib/cart-store';
 import { supabase } from '@/lib/supabase';
 import { parseVariantSelectionStore, PRODUCT_VARIANT_SELECTIONS_KEY } from '@/lib/product-variants';
-import { getShippingFeeWithTerminalAfrica, getTerminalAfricaAllQuotes, getAvailableStates } from '@/lib/terminal-africa';
+import { getShippingFeeWithTerminalAfrica, getTerminalAfricaAllQuotes } from '@/lib/terminal-africa';
 import { ArrowLeft, Loader, Truck } from 'lucide-react';
 
 // Mark this page as dynamic (depends on authentication)
@@ -51,7 +51,15 @@ export default function CheckoutPage() {
 
   useEffect(() => {
     setIsClient(true);
-    setAvailableStates(getAvailableStates());
+    const loadDeliveryLocations = async () => {
+      const { data } = await supabase
+        .from('delivery_locations')
+        .select('state_name')
+        .eq('is_active', true)
+        .order('state_name', { ascending: true });
+      setAvailableStates((data || []).map((location) => location.state_name));
+    };
+    loadDeliveryLocations();
     
     // Update page title for SEO
     document.title = 'Checkout - 9th Collective';

@@ -107,9 +107,10 @@ export default function EditDeliveryLocationPage({
 
       if (isNew) {
         // Create new location
+        const { id: _emptyId, ...locationPayload } = location;
         const { error } = await supabase
           .from('delivery_locations')
-          .insert([location]);
+          .insert([locationPayload]);
 
         if (error) throw error;
         toast.success('Location created successfully');

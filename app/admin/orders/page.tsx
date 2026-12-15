@@ -69,7 +69,7 @@ export default function AdminOrders() {
       case 'pending':
         return 'bg-yellow-100 text-yellow-800'
       case 'processing':
-        return 'bg-blue-100 text-blue-800'
+        return 'bg-[#fff8dc] text-[#80651b]'
       case 'completed':
         return 'bg-green-100 text-green-800'
       case 'cancelled':
@@ -275,7 +275,7 @@ export default function AdminOrders() {
                               size="sm"
                               onClick={() => handleCompleteOrder(order.id)}
                               disabled={actionLoading === order.id}
-                              className="bg-blue-600 hover:bg-blue-700"
+                              className="bg-[#d4af37] hover:bg-[#b8941f]"
                             >
                               {actionLoading === order.id ? (
                                 <Loader className="w-4 h-4 animate-spin" />

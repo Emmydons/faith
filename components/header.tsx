@@ -65,11 +65,11 @@ export function Header() {
         {/* ACTION ICONS */}
         <div className="flex items-center gap-6">
           <Link href="/shop" className="relative group p-2 -m-2">
-            <Search className="w-[18px] h-[18px] text-[#24211e] group-hover:text-[#2563eb] transition-colors" />
+            <Search className="w-[18px] h-[18px] text-[#24211e] group-hover:text-[#d4af37] transition-colors" />
           </Link>
           
           <Link href="/cart" className="relative group p-2 -m-2">
-            <ShoppingCart className="w-[18px] h-[18px] text-[#24211e] group-hover:text-[#2563eb] transition-colors" />
+            <ShoppingCart className="w-[18px] h-[18px] text-[#24211e] group-hover:text-[#d4af37] transition-colors" />
             <AnimatePresence>
               {cartCount > 0 && (
                 <motion.span 
@@ -77,7 +77,7 @@ export function Header() {
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   exit={{ scale: 0 }}
-                  className="absolute -top-2 -right-2 bg-[#2563eb] text-white text-[10px] rounded-full w-4 h-4 flex items-center justify-center font-bold"
+                  className="absolute -top-2 -right-2 bg-[#d4af37] text-white text-[10px] rounded-full w-4 h-4 flex items-center justify-center font-bold"
                 >
                   {cartCount}
                 </motion.span>
@@ -90,7 +90,7 @@ export function Header() {
             className="relative group p-2 -m-2"
             title={user ? "View Account" : "Login"}
           >
-            <User className="w-[18px] h-[18px] text-[#24211e] group-hover:text-[#2563eb] transition-colors" />
+            <User className="w-[18px] h-[18px] text-[#24211e] group-hover:text-[#d4af37] transition-colors" />
           </Link>
 
           {/* MOBILE MENU TOGGLE */}
@@ -128,7 +128,7 @@ export function Header() {
                 <Link 
                   key={item.label} 
                   href={item.href}
-                  className="block min-h-12 rounded px-4 py-3 font-medium text-lg text-[#171412] hover:bg-[#2563eb]/5 hover:text-[#2563eb] transition-colors"
+                  className="block min-h-12 rounded px-4 py-3 font-medium text-lg text-[#171412] hover:bg-[#d4af37]/5 hover:text-[#d4af37] transition-colors"
                   onClick={() => setIsOpen(false)}
                 >
                   {item.label}

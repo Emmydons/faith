@@ -67,8 +67,8 @@ export default function ForgotPasswordPage() {
                   We&apos;ve sent a password reset link to <span className="font-bold text-[#0a192f]">{email}</span>
                 </p>
 
-                <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-6">
-                  <p className="text-sm text-blue-700">
+                <div className="bg-[#fff8dc] border border-[#ead58a] rounded-xl p-4 mb-6">
+                  <p className="text-sm text-[#80651b]">
                     📧 <strong>Didn&apos;t get the email?</strong> Check your spam folder or try again with a different email address.
                   </p>
                 </div>

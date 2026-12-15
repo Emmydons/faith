@@ -563,6 +563,25 @@ body { background:#f7f1e7; color:#24211e; }
   .fashion-hero .hero-vertical { order:2; }
 }
 
+/* Final client palette: pale gold and glowing gold, with no blue accents. */
+:root { --primary:#d4af37; --accent:#f7e7a9; --ring:#d4af37; }
+.announcement-bar, .fashion-button, .fashion-quote, .about-cta, .fashion-footer button,
+.home-whatsapp, .fashion-auth-submit, .account-primary { background:#d4af37!important; color:#fff!important; }
+.fashion-button:hover, .home-whatsapp:hover, .fashion-auth-submit:hover, .account-primary:hover { background:#b8941f!important; }
+.eyebrow, .shop-eyebrow, .fashion-hero h1 em, .fashion-intro h2 em, .fashion-follow h2 em,
+.shop-hero h1 em, .about-hero-copy h1 em, .about-story h2 em, .about-section-heading h2 em,
+.contact-hero h1 em, .contact-icon, .contact-note-clock, .contact-socials a, .text-link,
+.fashion-nav-link:hover, .product-open, .fashion-auth-icon, .auth-eyebrow,
+.hero-image-caption, .hero-image-index { color:#d4af37!important; }
+.eyebrow span, .fashion-monogram { background:#d4af37!important; border-color:#d4af37!important; }
+.fashion-button-outline { border-color:#d4af37!important; color:#d4af37!important; }
+.fashion-button-outline:hover { background:#d4af37!important; color:#fff!important; }
+.orbit-center-mark { border-color:#d4af37!important; color:#d4af37!important; }
+.fashion-footer a:hover, .fashion-footer li:hover { color:#d4af37!important; }
+[class*="bg-blue-"], [class*="bg-sky-"], [class*="bg-cyan-"] { background-color:#d4af37!important; color:#fff!important; }
+[class*="text-blue-"], [class*="text-sky-"], [class*="text-cyan-"] { color:#d4af37!important; }
+[class*="border-blue-"], [class*="border-sky-"], [class*="border-cyan-"] { border-color:#d4af37!important; }
+
 /* Hero orbit placement: right column on desktop, above the copy on mobile. */
 @media (min-width: 769px) {
   .fashion-hero { grid-template-columns:minmax(0, 1fr) minmax(430px, .9fr); align-items:center; }
@@ -615,3 +634,40 @@ body { background:#f7f1e7; color:#24211e; }
   .fashion-hero-copy { order:0!important; }
   .fashion-hero .hero-orbit-section { order:1!important; }
 }
+
+/* Final safeguard: no blue or navy should render in the customer/admin UI. */
+[class*="blue"], [class*="sky"], [class*="cyan"] { color:#d4af37!important; border-color:#d4af37!important; }
+[class*="bg-blue"], [class*="bg-sky"], [class*="bg-cyan"] { background-color:#d4af37!important; color:#fff!important; }
+
+/* Home page first-pass: footer and floating WhatsApp control. */
+.fashion-home .fashion-footer { background:#24211e!important; color:#fff!important; }
+.fashion-home .fashion-footer button,
+.fashion-home .fashion-footer input:focus,
+.fashion-home .fashion-footer a:hover,
+.fashion-home .fashion-footer li:hover { border-color:#d4af37!important; color:#d4af37!important; }
+.fashion-home .fashion-footer button { background:#d4af37!important; color:#fff!important; }
+.fashion-home .home-whatsapp { background:#d4af37!important; color:#fff!important; box-shadow:0 10px 28px rgba(212,175,55,.28); }
+.fashion-home .home-whatsapp:hover { background:#b8941f!important; }
+
+/* Absolute final home-page override: replace every remaining blue/navy winner. */
+.fashion-header svg,
+.fashion-header svg[class*="blue"],
+.fashion-header a:hover svg { color:#d4af37!important; stroke:#d4af37!important; }
+.fashion-header .group-hover\:text-\[\#2563eb\]:hover { color:#d4af37!important; }
+.fashion-home .fashion-hero h1 em,
+.fashion-home .fashion-intro h2 em,
+.fashion-home .fashion-follow h2 em,
+.fashion-home .eyebrow,
+.fashion-home .text-link,
+.fashion-home .product-open,
+.fashion-home .hero-image-caption,
+.fashion-home .hero-image-index { color:#d4af37!important; -webkit-text-fill-color:#d4af37!important; background:transparent!important; background-image:none!important; background-clip:border-box!important; text-shadow:none!important; }
+.fashion-home .fashion-button,
+.fashion-home .fashion-quote,
+.fashion-home .home-whatsapp { background:#d4af37!important; }
+
+/* Final home-page background request. */
+body, .fashion-home, .fashion-home .fashion-hero, .fashion-home .fashion-intro,
+.fashion-home .fashion-featured, .fashion-home .fashion-follow, .fashion-home .product-orbit-section { background:#fff!important; }
+.fashion-home .announcement-bar { background:#000!important; color:#d4af37!important; }
+.fashion-home .announcement-bar span { color:#d4af37!important; }

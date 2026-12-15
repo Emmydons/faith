@@ -359,7 +359,7 @@ export default function CheckoutPage() {
 
                     {/* Shipping Options */}
                     {formData.state && (
-                      <div className="col-span-2 mt-4 p-4 bg-blue-50 border border-blue-200 rounded-xl">
+                      <div className="col-span-2 mt-4 p-4 bg-[#fff8dc] border border-[#ead58a] rounded-xl">
                         {shippingLoading ? (
                           <div className="flex items-center justify-center gap-2 py-6">
                             <Loader className="w-4 h-4 animate-spin" />

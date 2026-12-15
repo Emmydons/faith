@@ -210,7 +210,7 @@ export default function DeliveryLocationsPage() {
           ) : (
             <div className="bg-white rounded-lg shadow">
               {/* Mobile hint */}
-              <div className="delivery-mobile-hint md:hidden px-4 py-2 bg-blue-50 border-b border-blue-200 text-sm text-blue-700">
+              <div className="delivery-mobile-hint md:hidden px-4 py-2 bg-[#fff8dc] border-b border-[#ead58a] text-sm text-[#80651b]">
                 💡 Slide left/right to see all options
               </div>
               

@@ -47,14 +47,14 @@ function NewsletterForm() {
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         placeholder="Your email"
-        className="bg-white/5 border border-white/10 px-4 py-2 w-full outline-none focus:ring-1 ring-[#2563eb] text-sm placeholder-slate-500"
+        className="bg-white/5 border border-white/10 px-4 py-2 w-full outline-none focus:ring-1 ring-[#d4af37] text-sm placeholder-slate-500"
       />
       <motion.button
         type="submit"
         disabled={loading}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        className="bg-[#2563eb] p-2 hover:bg-[#1d4ed8] transition-colors disabled:opacity-50"
+        className="bg-[#d4af37] p-2 hover:bg-[#b8941f] transition-colors disabled:opacity-50"
       >
         <ChevronRight size={18} />
       </motion.button>
@@ -82,7 +82,7 @@ export function Footer() {
               href="https://www.instagram.com/p/DV05r3XjFGi/?img_index=5&knvt=MTY3cnp4dXh6aG5qag=="
               target="_blank"
               rel="noopener noreferrer"
-              className="w-10 h-10 border border-white/20 rounded-full flex items-center justify-center hover:bg-[#2563eb] transition-colors"
+              className="w-10 h-10 border border-white/20 rounded-full flex items-center justify-center hover:bg-[#d4af37] transition-colors"
             >
               <Instagram className="w-5 h-5" />
             </motion.a>
@@ -91,7 +91,7 @@ export function Footer() {
               href="https://www.tiktok.com/@the.9th.collective"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-10 h-10 border border-white/20 rounded-full flex items-center justify-center hover:bg-[#2563eb] transition-colors"
+              className="w-10 h-10 border border-white/20 rounded-full flex items-center justify-center hover:bg-[#d4af37] transition-colors"
             >
               <TikTokIcon />
             </motion.a>
@@ -102,16 +102,16 @@ export function Footer() {
         <div>
           <h5 className="font-bold mb-6 text-lg uppercase tracking-wider">Contact Us</h5>
           <ul className="space-y-4 text-slate-400 text-sm">
-            <li className="flex items-center gap-3 hover:text-[#2563eb] transition-colors">
+            <li className="flex items-center gap-3 hover:text-[#d4af37] transition-colors">
               <Phone size={16} className="flex-shrink-0" /> <a href="tel:+2349064714010">09064714010</a>
             </li>
-            <li className="flex items-center gap-3 hover:text-[#2563eb] transition-colors">
+            <li className="flex items-center gap-3 hover:text-[#d4af37] transition-colors">
               <MessageCircle size={16} className="flex-shrink-0" /> <a href="https://wa.me/2349066445298">WhatsApp us</a>
             </li>
-            <li className="flex items-center gap-3 hover:text-[#2563eb] transition-colors">
+            <li className="flex items-center gap-3 hover:text-[#d4af37] transition-colors">
               <Mail size={16} className="flex-shrink-0" /> <a href="mailto:faithokoyeonyinye@gmail.com">faithokoyeonyinye@gmail.com</a>
             </li>
-            <li className="flex items-start gap-3 hover:text-[#2563eb] transition-colors">
+            <li className="flex items-start gap-3 hover:text-[#d4af37] transition-colors">
               <MapPin size={16} className="flex-shrink-0 mt-1" /> Jos, Plateau State · Onitsha, Anambra State
             </li>
           </ul>
@@ -122,12 +122,12 @@ export function Footer() {
           <h5 className="font-bold mb-6 text-lg uppercase tracking-wider">Explore</h5>
           <ul className="space-y-3 text-slate-400 text-sm">
             <li>
-              <Link href="/shop" className="hover:text-[#2563eb] transition-colors">
+              <Link href="/shop" className="hover:text-[#d4af37] transition-colors">
                 Plain tees
               </Link>
             </li>
             <li>
-              <Link href="/account/orders" className="hover:text-[#2563eb] transition-colors">
+              <Link href="/account/orders" className="hover:text-[#d4af37] transition-colors">
                 Track an order
               </Link>
             </li>
@@ -154,13 +154,13 @@ export function Footer() {
           © {currentYear} 9th Collective. Nigeria.
         </p>
         <div className="flex gap-6 text-slate-500 text-xs">
-          <Link href="#" className="hover:text-[#2563eb] transition-colors">
+          <Link href="#" className="hover:text-[#d4af37] transition-colors">
             Terms & Conditions
           </Link>
-          <Link href="#" className="hover:text-[#2563eb] transition-colors">
+          <Link href="#" className="hover:text-[#d4af37] transition-colors">
             Privacy Policy
           </Link>
-          <Link href="#" className="hover:text-[#2563eb] transition-colors">
+          <Link href="#" className="hover:text-[#d4af37] transition-colors">
             Cookie Settings
           </Link>
         </div>

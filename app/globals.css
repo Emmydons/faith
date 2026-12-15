@@ -677,6 +677,27 @@ body { background:#f7f1e7; color:#24211e; }
 [class*="text-blue-"], [class*="text-sky-"], [class*="text-cyan-"], [class*="text-indigo-"] { color:#d4af37!important; }
 [class*="border-blue-"], [class*="border-sky-"], [class*="border-cyan-"], [class*="border-indigo-"] { border-color:#d4af37!important; }
 
+/* Delivery locations mobile card balance. */
+@media (max-width: 640px) {
+  .delivery-mobile-hint { display:none!important; }
+  .delivery-mobile-hint + div { overflow:hidden!important; }
+  .delivery-mobile-hint + div table { table-layout:fixed; width:100%; }
+  .delivery-mobile-hint + div th,
+  .delivery-mobile-hint + div td { padding-left:6px!important; padding-right:6px!important; }
+  .delivery-mobile-hint + div th { font-size:10px!important; line-height:1.2; white-space:normal!important; }
+  .delivery-mobile-hint + div td { font-size:12px; vertical-align:middle; }
+  .delivery-mobile-hint + div td:nth-child(1), .delivery-mobile-hint + div th:nth-child(1) { width:28%; }
+  .delivery-mobile-hint + div td:nth-child(2), .delivery-mobile-hint + div th:nth-child(2) { width:25%; }
+  .delivery-mobile-hint + div td:nth-child(3), .delivery-mobile-hint + div th:nth-child(3) { width:20%; }
+  .delivery-mobile-hint + div td:nth-child(4), .delivery-mobile-hint + div th:nth-child(4) { width:27%; }
+  .delivery-mobile-hint + div td:nth-child(2) span { display:block; white-space:nowrap; font-size:12px; }
+  .delivery-mobile-hint + div td:nth-child(3) button { max-width:100%; padding:4px 6px; font-size:10px; }
+  .delivery-mobile-hint + div td:nth-child(4) > div { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:3px; }
+  .delivery-mobile-hint + div td[colspan="4"] { padding:12px 8px!important; }
+  .delivery-mobile-hint + div td[colspan="4"] input { min-width:0; width:100%; }
+  .delivery-mobile-hint + div td[colspan="4"] button { max-width:100%; }
+}
+
 /* Final home-page background request. */
 body, .fashion-home, .fashion-home .fashion-hero, .fashion-home .fashion-intro,
 .fashion-home .fashion-featured, .fashion-home .fashion-follow, .fashion-home .product-orbit-section { background:#fff!important; }
